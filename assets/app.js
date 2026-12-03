@@ -109,7 +109,15 @@
     $$("[data-buy-compare]").forEach((el) => (el.textContent = fmt(parseFloat(c.dataset.compare))));
   };
   $$('input[name="bundle"]').forEach((r) => r.addEventListener("change", sync));
-  sync();
+  // Safari/Chrome restore form state on back/forward and reload: always start on "1 Peary"
+  // so the hero price ($29.95) and the buy bar never disagree.
+  const resetBundle = () => {
+    const first = $('input[name="bundle"]');
+    if (first) first.checked = true;
+    sync();
+  };
+  resetBundle();
+  window.addEventListener("pageshow", resetBundle);
 
   // Placeholder add-to-cart: on Shopify this becomes the theme's product form.
   $$("[data-add]").forEach((b) => b.addEventListener("click", (e) => {
